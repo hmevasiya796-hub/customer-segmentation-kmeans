@@ -1,18 +1,31 @@
-# Customer Segmentation using K-Means & Streamlit
+# Customer Segmentation using K-Means
 
-An unsupervised Machine Learning web application that segments customers using K-Means clustering, feature scaling, Elbow & Silhouette evaluation, cluster profiling, and an interactive Streamlit dashboard.
+Unsupervised customer segmentation pipeline built with Python, `scikit-learn`, `pandas`, and `joblib` using RFM-style behavioral features (`recency_days`, `frequency`, `monetary`, `avg_order_value`).
 
-## Features
-- Data cleaning, missing-value imputation, and identifier removal
-- Feature scaling (`StandardScaler` / `RobustScaler`) for distance-based clustering
-- Optimal cluster selection using Elbow Method and Silhouette Score
-- Cluster profiling and business segment labeling
-- 2D PCA visualization and interactive Streamlit UI
+## What the Script Does
+1. Loads `customer_segmentation_dataset.csv` and drops `customer_id`.
+2. Standardizes features with `StandardScaler`.
+3. Plots the Elbow curve for `k = 1` to `10` (`n_init=10`, `random_state=42`).
+4. Fits the final `KMeans(n_clusters=4, random_state=42, n_init=10)` model and assigns `Customer_segment`.
+5. Evaluates Silhouette Scores on scaled features for `k = 2` to `7` (`n_init=20`).
+6. Computes cluster-wise means for `recency_days`, `frequency`, `monetary`, and `avg_order_value`.
+7. Maps clusters into `customer_category`:
+   - `0`: Exclusive buyer
+   - `1`: Premium buyer
+   - `2`: normal buyer
+   - `3`: reguler buyer
+8. Exports `customer_segmentation_cluster.csv`, `customer_segment_model.pkl`, and `scaler.pkl`.
 
 ## Dashboard Preview
 ![Customer Segmentation Dashboard](dashboard.png)
 
-## Run Locally
-```bash
-pip install -r requirements.txt
-streamlit run app.py
+## Project Files
+```text
+customer-segmentation-kmeans/
+├── dashboard.png
+├── customer_segmentation_dataset.csv
+├── customer_segmentation_cluster.csv
+├── customer_segment_model.pkl
+├── scaler.pkl
+├── train.py
+└── README.md
